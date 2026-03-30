@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIN HEE SOON - Business Coach</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-main': '#0c0c0c',
+            'bg-sub': '#141414',
+            'bg-light': '#f5f0e8',
+            'text-dark': '#ede8df',
+            'text-light': '#1a1a1a',
+            'text-muted': '#6b6560',
+            'point-green': '#00C853',
+            'point-amber': '#c9973a',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    }
+
+    body {
+      background-color: #0c0c0c;
+      color: #ede8df;
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Fade In Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98), 
+                  transform 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Stagger Animation */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98), 
+                  transform 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    }
+    .hero-stagger.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-point-green selection:text-bg-main">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <a href="#" class="text-[0.9rem] font-bold tracking-normal text-text-dark z-50">
+        MIN HEE SOON
+      </a>
+      
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-text-dark/80">
+        <a href="#works" class="hover:text-point-green transition-colors">Works</a>
+        <a href="#about" class="hover:text-point-green transition-colors">About</a>
+        <a href="#skills" class="hover:text-point-green transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-point-green transition-colors">Contact</a>
+      </nav>
+
+      <button id="mobile-menu-btn" class="md:hidden text-text-dark z-50">
+        <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-bg-main z-40 flex-col items-center justify-center gap-8 hidden opacity-0 transition-opacity duration-300">
+      <a href="#works" class="mobile-link text-2xl font-bold text-text-dark hover:text-point-green transition-colors">Works</a>
+      <a href="#about" class="mobile-link text-2xl font-bold text-text-dark hover:text-point-green transition-colors">About</a>
+      <a href="#skills" class="mobile-link text-2xl font-bold text-text-dark hover:text-point-green transition-colors">Skills</a>
+      <a href="#contact" class="mobile-link text-2xl font-bold text-text-dark hover:text-point-green transition-colors">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative w-full h-screen flex items-center px-6 md:px-12 overflow-hidden">
+    <div id="hero-bg" class="absolute inset-0 overflow-hidden z-0"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto w-full">
+      <div class="hero-stagger mb-6 text-sm md:text-base font-medium text-text-muted tracking-wide" style="transition-delay: 0.2s;">
+        Business Coach - gallup cliftonstrengths & Enneagram
+      </div>
+      
+      <h1 class="font-extrabold leading-[0.9] tracking-tight mb-8">
+        <div class="hero-stagger text-[clamp(4rem,12vw,10rem)] text-point-green" style="transition-delay: 0.4s;">
+          MIN
+        </div>
+        <div class="hero-stagger text-[clamp(4rem,12vw,10rem)] text-text-dark" style="transition-delay: 0.6s;">
+          HEESOON
+        </div>
+      </h1>
+      
+      <p class="hero-stagger text-xl md:text-2xl font-light text-text-dark/80 mb-12" style="transition-delay: 0.8s;">
+        코칭으로 세상을 움직입니다
+      </p>
+      
+      <div class="hero-stagger" style="transition-delay: 1.0s;">
+        <a href="#works" class="inline-flex items-center gap-2 px-8 py-4 border border-text-dark/30 rounded-full text-text-dark hover:bg-text-dark hover:text-bg-main transition-all duration-300">
+          Coaching 보기 <span class="text-lg">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works Section -->
+  <section id="works" class="py-32 bg-bg-sub relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 mb-16">
+      <div class="fade-in">
+        <h2 class="text-4xl md:text-5xl font-bold text-text-dark">Works</h2>
+      </div>
+    </div>
+    
+    <div id="works-scroll" class="flex overflow-x-auto hide-scrollbar cursor-grab active:cursor-grabbing px-6 md:px-12 pb-12">
+      <div class="flex gap-4 md:gap-0 items-center">
+        
+        <!-- Project 1 -->
+        <div class="fade-in shrink-0" style="transition-delay: 0s;">
+          <div class="group relative w-[85vw] md:w-[60vw] max-w-[900px] aspect-[2.35/1] overflow-hidden bg-bg-main rounded-sm transition-all duration-500 hover:shadow-[0_0_40px_rgba(201,151,58,0.15)]">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="Coaching Story" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" draggable="false">
+            <div class="absolute inset-0 bg-gradient-to-t from-bg-main/90 via-bg-main/20 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 p-6 md:p-10 pointer-events-none">
+              <p class="text-point-amber text-sm md:text-base font-medium mb-2">Business Coach</p>
+              <h3 class="text-2xl md:text-4xl font-bold text-text-dark">Coaching Story</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Film Hole -->
+        <div class="hidden md:flex flex-col justify-between h-full py-8 px-4 opacity-20 shrink-0">
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="fade-in shrink-0" style="transition-delay: 0.1s;">
+          <div class="group relative w-[85vw] md:w-[60vw] max-w-[900px] aspect-[2.35/1] overflow-hidden bg-bg-main rounded-sm transition-all duration-500 hover:shadow-[0_0_40px_rgba(201,151,58,0.15)]">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop" alt="Gallup Cliftonstrengths" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" draggable="false">
+            <div class="absolute inset-0 bg-gradient-to-t from-bg-main/90 via-bg-main/20 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 p-6 md:p-10 pointer-events-none">
+              <p class="text-point-amber text-sm md:text-base font-medium mb-2">Commercial</p>
+              <h3 class="text-2xl md:text-4xl font-bold text-text-dark">Gallup Cliftonstrengths</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Film Hole -->
+        <div class="hidden md:flex flex-col justify-between h-full py-8 px-4 opacity-20 shrink-0">
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+          <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect width="16" height="24" rx="4" fill="#ede8df" /></svg>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="fade-in shrink-0" style="transition-delay: 0.2s;">
+          <div class="group relative w-[85vw] md:w-[60vw] max-w-[900px] aspect-[2.35/1] overflow-hidden bg-bg-main rounded-sm transition-all duration-500 hover:shadow-[0_0_40px_rgba(201,151,58,0.15)]">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop" alt="애니어그램 Coaching" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" draggable="false">
+            <div class="absolute inset-0 bg-gradient-to-t from-bg-main/90 via-bg-main/20 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 p-6 md:p-10 pointer-events-none">
+              <p class="text-point-amber text-sm md:text-base font-medium mb-2">We 코칭심리 아카데미</p>
+              <h3 class="text-2xl md:text-4xl font-bold text-text-dark">애니어그램 Coaching</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 bg-bg-light text-text-light relative overflow-hidden">
+    <div class="absolute left-[-5%] top-1/2 -translate-y-1/2 text-[15rem] md:text-[30rem] font-black opacity-5 select-none pointer-events-none leading-none">
+      R
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 grid md:grid-cols-2 gap-16 items-center">
+      <div class="hidden md:block"></div>
+      
+      <div>
+        <div class="fade-in">
+          <span class="text-point-green font-bold tracking-widest text-sm mb-6 block">ABOUT</span>
+          <h2 class="text-4xl md:text-6xl font-bold mb-10 leading-tight">
+            세상을 움직이는 코치
+          </h2>
+          <p class="text-lg md:text-xl leading-relaxed mb-12 font-medium">
+            저는 변화를 만드는 코치입니다.<br />
+            단순한 조언이 아니라, 스스로 답을 찾고 행동으로 이어질 수 있도록 돕는 것이 저의 코칭 철학입니다.
+          </p>
+          
+          <div class="space-y-6 text-sm md:text-base border-t border-text-light/10 pt-8">
+            <div class="grid grid-cols-[100px_1fr] gap-4">
+              <span class="font-bold">현재</span>
+              <span>삼성 전자 메모리 사업부 고객품질팀 Project Leader</span>
+            </div>
+            <div class="grid grid-cols-[100px_1fr] gap-4">
+              <span class="font-bold">2023~현재</span>
+              <span>삼성 전자 사내 코치 (리더코치)</span>
+            </div>
+            <div class="grid grid-cols-[100px_1fr] gap-4">
+              <span class="font-bold">2021~현재</span>
+              <span>삼성그룹 좋은 엄마커뮤니티 마스터 운영자<br/><span class="text-text-light/60 text-sm mt-1 block">(13천명 그룹사 여성 커뮤니티)</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-32 bg-bg-sub">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Skill 1 -->
+        <div class="fade-in" style="transition-delay: 0s;">
+          <div class="group p-8 border border-text-dark/10 rounded-sm hover:border-point-amber/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(201,151,58,0.1)] bg-bg-main h-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-12 h-12 text-point-green mb-6">
+              <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14v-4z" />
+              <rect x="3" y="6" width="12" height="12" rx="2" />
+            </svg>
+            <h3 class="text-xl font-bold text-text-dark mb-1">갤럽진단</h3>
+            <p class="text-sm text-text-muted mb-6">Gallup Cliftonstrengths</p>
+            <p class="text-sm text-text-dark/70">Gallup access</p>
+          </div>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="fade-in" style="transition-delay: 0.1s;">
+          <div class="group p-8 border border-text-dark/10 rounded-sm hover:border-point-amber/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(201,151,58,0.1)] bg-bg-main h-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-12 h-12 text-point-green mb-6">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <h3 class="text-xl font-bold text-text-dark mb-1">애니어 그램</h3>
+            <p class="text-sm text-text-muted mb-6">Characteristics</p>
+            <p class="text-sm text-text-dark/70">After Effects · Fusion</p>
+          </div>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="fade-in" style="transition-delay: 0.2s;">
+          <div class="group p-8 border border-text-dark/10 rounded-sm hover:border-point-amber/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(201,151,58,0.1)] bg-bg-main h-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-12 h-12 text-point-green mb-6">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <h3 class="text-xl font-bold text-text-dark mb-1">팀코칭</h3>
+            <p class="text-sm text-text-muted mb-6">Workshop</p>
+            <p class="text-sm text-text-dark/70">Co-active</p>
+          </div>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="fade-in" style="transition-delay: 0.3s;">
+          <div class="group p-8 border border-text-dark/10 rounded-sm hover:border-point-amber/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(201,151,58,0.1)] bg-bg-main h-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-12 h-12 text-point-green mb-6">
+              <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" />
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+              <path d="M2 12h20" />
+              <path d="M12 2v20" />
+            </svg>
+            <h3 class="text-xl font-bold text-text-dark mb-1">통합예술 코칭</h3>
+            <p class="text-sm text-text-muted mb-6">리치픽쳐, 라이프 휠</p>
+            <p class="text-sm text-text-dark/70">We 코칭심리 아카데미</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-40 bg-bg-main text-center px-6">
+    <div class="fade-in">
+      <h2 class="text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[1.1] mb-6">
+        Let’s Work<br />Together
+      </h2>
+      <p class="text-lg text-text-muted mb-16">
+        코칭 문의는 언제든지 환영합니다
+      </p>
+      
+      <a 
+        href="mailto:astromin7777@naver.com" 
+        class="relative inline-block text-2xl md:text-4xl font-bold text-point-green group pb-2 mb-20"
+      >
+        astromin7777@naver.com
+        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-point-green origin-right scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 group-hover:origin-left"></span>
+      </a>
+
+      <div class="flex justify-center gap-8">
+        <a href="#" class="text-text-dark/60 hover:text-point-green transition-colors" aria-label="X">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4l11.733 16h4.267l-11.733 -16z M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+          </svg>
+        </a>
+        <a href="#" class="text-text-dark/60 hover:text-point-green transition-colors" aria-label="Instagram">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <a href="#" class="text-text-dark/60 hover:text-point-green transition-colors" aria-label="YouTube">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+          </svg>
+        </a>
+        <a href="#" class="text-text-dark/60 hover:text-point-green transition-colors" aria-label="Vimeo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 10.5c.5 3 2 7 4.5 7s3-4 4.5-7 3-4 4.5-4 2.5 2 2.5 4-1.5 5-3 5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0a0a0a] border-t border-point-green/30 relative">
+    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-point-green to-transparent opacity-50"></div>
+    <div class="py-8 text-center text-sm text-text-muted">
+      © 2026 MIn HeeSoon
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // 1. Navbar Scroll Effect & Mobile Menu
+    const navbar = document.getElementById('navbar');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isMenuOpen = false;
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-bg-main/90', 'backdrop-blur-md', 'py-4');
+        navbar.classList.remove('bg-transparent', 'py-6');
+      } else {
+        navbar.classList.add('bg-transparent', 'py-6');
+        navbar.classList.remove('bg-bg-main/90', 'backdrop-blur-md', 'py-4');
+      }
+    });
+
+    function toggleMenu() {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        // Trigger reflow
+        void mobileMenu.offsetWidth;
+        mobileMenu.classList.remove('opacity-0');
+        iconMenu.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('opacity-0');
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+        iconMenu.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (isMenuOpen) toggleMenu();
+      });
+    });
+
+    // 2. Hero Background SVG Animation
+    const heroBg = document.getElementById('hero-bg');
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "100%");
+    svg.setAttribute("height", "100%");
+    svg.style.position = "absolute";
+    svg.style.top = "0";
+    svg.style.left = "0";
+    svg.style.pointerEvents = "none";
+    heroBg.appendChild(svg);
+
+    const particles = Array.from({ length: 25 }).map(() => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      r: Math.random() * 1.5 + 1,
+      color: Math.random() > 0.5 ? '#00C853' : '#c9973a',
+      circle: document.createElementNS(ns, "circle")
+    }));
+
+    particles.forEach(p => {
+      p.circle.setAttribute("r", p.r.toString());
+      p.circle.setAttribute("fill", p.color);
+      p.circle.setAttribute("opacity", (Math.random() * 0.2 + 0.3).toString());
+      svg.appendChild(p.circle);
+    });
+
+    const lines = [];
+    let mouseX = -1000;
+    let mouseY = -1000;
+
+    function animateParticles() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        const dx = mouseX - p.x;
+        const dy = mouseY - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          p.x -= dx * 0.02;
+          p.y -= dy * 0.02;
+        }
+
+        p.circle.setAttribute("cx", p.x.toString());
+        p.circle.setAttribute("cy", p.y.toString());
+      });
+
+      lines.forEach(line => svg.removeChild(line));
+      lines.length = 0;
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 150) {
+            const line = document.createElementNS(ns, "line");
+            line.setAttribute("x1", particles[i].x.toString());
+            line.setAttribute("y1", particles[i].y.toString());
+            line.setAttribute("x2", particles[j].x.toString());
+            line.setAttribute("y2", particles[j].y.toString());
+            line.setAttribute("stroke", particles[i].color);
+            line.setAttribute("stroke-width", "0.5");
+            line.setAttribute("opacity", (0.3 * (1 - dist / 150)).toString());
+            svg.appendChild(line);
+            lines.push(line);
+          }
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouseX = -1000;
+      mouseY = -1000;
+    });
+
+    // 3. Scroll Fade In Animation
+    const observerOptions = {
+      root: null,
+      rootMargin: '-50px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Hero Stagger Animation on Load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.hero-stagger').forEach(el => {
+          el.classList.add('visible');
+        });
+      }, 100);
+    });
+
+    // 4. Works Horizontal Scroll (Drag to scroll)
+    const worksScroll = document.getElementById('works-scroll');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    worksScroll.addEventListener('mousedown', (e) => {
+      isDown = true;
+      worksScroll.classList.add('active:cursor-grabbing');
+      startX = e.pageX - worksScroll.offsetLeft;
+      scrollLeft = worksScroll.scrollLeft;
+    });
+
+    worksScroll.addEventListener('mouseleave', () => {
+      isDown = false;
+      worksScroll.classList.remove('active:cursor-grabbing');
+    });
+
+    worksScroll.addEventListener('mouseup', () => {
+      isDown = false;
+      worksScroll.classList.remove('active:cursor-grabbing');
+    });
+
+    worksScroll.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - worksScroll.offsetLeft;
+      const walk = (x - startX) * 2; // Scroll speed
+      worksScroll.scrollLeft = scrollLeft - walk;
+    });
+
+    // Optional: Mouse wheel horizontal scroll
+    worksScroll.addEventListener('wheel', (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        worksScroll.scrollLeft += e.deltaY;
+      }
+    });
+  </script>
+</body>
+</html>
+
